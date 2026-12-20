@@ -2,8 +2,8 @@
 
 Dieser Abschnitt soll eine kleine Demo einzelner Funktionalitäten darstellen, indem die jeweiligen Beispiele in einem Kontext vorgestellt werden.
 \footcite[An dieser Stelle soll erneut auf die Lizenz hingewiesen werden. Siehe][]{ccOJlizenz}
-Für Grundlegendes kann sowohl die README-Datei als auch das Latex-Sheet zu Rate gezogen werden. 
-Über die einzelnen Themen sind Verwendungen von Abkürzungen und Fußnoten wie dieser\footrefnote{Lipsum}{lipsum} verteilt. 
+Für Grundlegendes kann sowohl die README-Datei als auch das Latex-Sheet zu Rate gezogen werden.
+Über die einzelnen Themen sind Verwendungen von Abkürzungen und Fußnoten wie dieser\footrefnote{Lipsum}{lipsum} verteilt.
 
 Zeilenumbrüche in der PDF-Datei können entweder mittels zwei Zeilenumbrüche in der Quelldatei erzeugt werden, wie vor dieser Zeile\\
 oder durch doppelten Backslash wie vor dieser Zeile.
@@ -17,8 +17,10 @@ oder durch doppelten Backslash wie vor dieser Zeile.
       \vspace{-30pt}
       \centering
       \includegraphics[width=0.45\textwidth]{mvc}
-      % caption[im Verzeichnis]{unter der Abbildung}
-      \caption[Aufbau von \acrlong{MVC}]{Aufbau von \gls{MVC}.\\Quelle: Angelehnt an~\cite{curry2008flexible}}\label{fig_mvc}
+      % Nur der Kurztitel in eckigen Klammern erscheint im Abbildungsverzeichnis.
+      \caption[Das Entwurfsmuster \acrfull{MVC}]{%
+        Das Entwurfsmuster \gls{MVC}\\
+        Quelle: In Anlehnung an~\cite[88]{curry2008flexible}}\label{fig_mvc}
     \end{wrapfigure}
     Bilder können sowohl als eigenständiges Blockelement, als auch mit dem Text in einer Zeile mit fließen.
     Jedoch entscheidet \LaTeX, wo genau die Bilder angezeigt werden, weshalb sie nicht unbedingt an der Stelle erscheinen,
@@ -50,25 +52,25 @@ oder durch doppelten Backslash wie vor dieser Zeile.
 
 \subsection{Zitate}
   In \LaTeX{} gibt es verschiedene Arten wörtlich zu zitieren.
-  Zum einen kann es inline durch einfache Anführungszeichen gemacht werden, 
+  Zum einen kann es inline durch einfache Anführungszeichen gemacht werden,
   zum anderen gibt es eine fertige Umgebung, welche das Zitat im Dokument besonders hervorhebt.
-  
+
   \subsubsection{Inline Zitat}
     \enquote{\gls{AWATAD}}\footcite[S. 2703]{timmerer2019journey}, zu deutsch überall, jederzeit, auf jedem Gerät,
     sind die heutigen Erwartungen der Nutzer im Kontext von Webapplikationen.
-    \vgl{timmerer2019journey}{S. 2703--2704}    
+    \vgl{timmerer2019journey}{S. 2703--2704}
     Hierbei ist auf die Codierung der Anführungszeichen zu achten.
-  
+
   \subsubsection{Blockzitat}
     Balzert definiert Softwaretechnik als
     \begin{quotation}
       \enquote{Zielorientierte Bereitstellung und systematische Verwendung von Prinzipien, Methoden und Werkzeugen
       für die arbeitsteilige, ingenieurmäßige Entwicklung und Anwendung von umfangreichen Softwaresystemen.}\footcite[S. 17]{balzert2009lehrbuch}
     \end{quotation}
-    Dabei betont er, dass etablierte Prinzipien und Methoden, sogenannte 
+    Dabei betont er, dass etablierte Prinzipien und Methoden, sogenannte
     \emph{Best Practices}\footnote{\emph{engl.} empfohlene Vorgehensweise},
     an Stelle von eigenen erfundenen Mustern zu verwenden sind.
-    Des Weiteren grenzt er Technologien wie Betriebssysteme, Netzwerke und Datenbanken als Randbereiche ab. 
+    Des Weiteren grenzt er Technologien wie Betriebssysteme, Netzwerke und Datenbanken als Randbereiche ab.
     Softwareentwicklung ist also die Gesamtheit aller Schritte von der Anforderungsanalyse bis hin zur Wartung eines Softwaresystems
     und lässt sich in die Teildisziplinen \emph{Softwareentwicklung}, \emph{Softwaremanagement} und \emph{Softwarequalitätsmanagement} untergliedern.
     \wholesection{balzert2009lehrbuch}{S. 17--19}
@@ -77,17 +79,17 @@ oder durch doppelten Backslash wie vor dieser Zeile.
   \subsubsection{Gliederungsebenen}
     In der verwendeten Article-Dokumentenklasse werden standardmäßig drei Hierarchieebenen unterstützt.
     Diese werden in folgender Aufzählungsumgebung kurz erläutert.
-    
+
     \begin{itemize}
       \item sections stellen die oberste Ebene dar und werden in dieser Demo in der Datei textteil.tex definiert.
       \item subsection eine Ebene darunter
-      \item darunter folgt subsubsection, wofür dieses Kapitel ein Beispiel ist 
+      \item darunter folgt subsubsection, wofür dieses Kapitel ein Beispiel ist
     \end{itemize}
 
     \paragraphheader{Bonusebene}
-    Falls -- wie hier -- mehr Gliederungsebenen benötigt werden, als die Dokumentklasse zulässt, 
+    Falls -- wie hier -- mehr Gliederungsebenen benötigt werden, als die Dokumentklasse zulässt,
     kann mittels dem vordefinierten paragraphheader-Befehl eine weitere, unnummerierte Ebene eingefügt werden.
-   
+
   \subsubsection{Mathe-Modus}
     Der Mathe-Modus, der bekanntlich für Formeln genutzt wird, lässt sich durch \$ einfach anstellen:
     $E = m \cdot c^2$

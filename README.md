@@ -93,7 +93,7 @@ Für die tägliche Arbeit sind vor allem diese Dateien relevant:
 ### Struktur anlegen
 
 Es ist empfehlenswert, jedes Kapitel in eine eigene Datei auszulagern und die Struktur in sections/textteil.tex festzulegen.
-  
+
 
 
 Tipps
@@ -103,6 +103,26 @@ Tipps
 
 Dem Projekt ist ein LaTeX-Cheatsheet beigelegt, in dem viele nützliche Hinweise aller Art beschrieben sind.
 
+
+### Kurztitel für Abbildungen und Tabellen
+
+Für die Verzeichnisse empfehlen wir pro Eintrag nur die Nummer, einen aussagekräftigen Titel und die Seitenzahl.
+Im Verzeichnis und direkt an der Abbildung oder Tabelle sollte derselbe Titel verwendet werden.
+
+Ergänze bei übernommenen oder angepassten Darstellungen den Kurzbeleg direkt an der Abbildung oder Tabelle. Der vollständige Nachweis gehört ins Literaturverzeichnis.
+Quellenbeleg und ggf.\ weitere Erläuterungen sollten nicht im Abbildungs- oder Tabellenverzeichnis erscheinen, sondern nur der Titel.
+
+Bei `\caption[Titel]{Beschriftung}` legt der Text in eckigen Klammern den Titel im Verzeichnis fest.
+Ohne diese Angabe übernimmt LaTeX die gesamte Beschriftung einschließlich der Quelle.
+
+```latex
+\caption[Das Entwurfsmuster Model-View-Controller (MVC)]{%
+  Das Entwurfsmuster Model-View-Controller (MVC)\\
+  Quelle: In Anlehnung an~\cite[88]{curry2008flexible}}
+```
+
+Die `88` in `\cite[88]{curry2008flexible}` bezeichnet die Seite der [Originalabbildung bei Curry und Grace (2008), Abb. 4](https://edwardcurry.org/publications/curry_Self-ManMVC_IEEESoftware_08.pdf#page=5).
+Im Verzeichnis setzt LaTeX automatisch die Seite ein, auf der die Abbildung in deiner Arbeit steht.
 
 ### Tabellengenerierung
 
@@ -117,7 +137,7 @@ Es gibt verschiedene Wege ein Listing zu erstellen:
 % Hier wird der Inhalt von command.txt eingelesen und als Listing dargestellt
 \lstinputlisting[label=lst:label2,caption=Another listing]{command.txt}
 
-% Dies ist ein Beispiel für eine Listing-Umgebung, 
+% Dies ist ein Beispiel für eine Listing-Umgebung,
 % bei der der Code komplett in einer .tex Datei steht
 \begin{lstlisting}[caption={Hello World},language=C]
 #include<stdio.h>
@@ -200,31 +220,31 @@ Im Text können die Abkürzungen folgendermaßen verwendet werden:
 ```latex
 % Gibt bei der ersten Verwendung die Langform aus und die Abkürzung in Klammern, danach die Abkürzung.
 % \gls{key}
-\gls{RDBMS} 
+\gls{RDBMS}
 -> relationales Datenbankmanagementsystem (RDBMS)
 
 % wie \gls aber erster Buchstabe wird groß geschrieben.
-\Gls{RDBMS} 
+\Gls{RDBMS}
 -> Relationales Datenbankmanagementsystem (RDBMS)
 
 % gibt die Pluralform aus
-\glspl{RDBMS} 
+\glspl{RDBMS}
 -> relationale Datenbankmanagementsysteme (RDBMS)
 
 % Pluralform und erster Buchstabe groß
-\Glspl{RDBMS} 
+\Glspl{RDBMS}
 -> Relationale Datenbankmanagementsysteme (RDBMS)
 
 % Gibt unabhängig von vorheriger Verwendung nur die Langform aus.
-\acrlong{RDBMS} 
+\acrlong{RDBMS}
 -> relationales Datenbankmanagementsystem
 
 % Gibt unabhängig von vorheriger Verwendung die Abkürzung aus.
-\acrshort{RDBMS} 
+\acrshort{RDBMS}
 -> RDBMS
 
 % Gibt unabhängig von vorheriger Verwendung die Langform mit anschließender Abkürzung aus.
-\acrfull{RDBMS} 
+\acrfull{RDBMS}
 -> relationales Datenbankmanagementsystem (RDBMS)
 ```
 
@@ -237,7 +257,7 @@ Die Angaben im .bib-Format sollten immer überprüft werden
 *   Bei der Angabe von Pages sollte "--" stehen
 *   Wenn man für einzelne Literaturverweise eine andere Bezeichnung für "Bd" (Band) und "Nr" (Nummer) haben möchte, kann man die Felder in eine Notiz umformen, die am Ende des Eintrags angezeigt wird.
 *   Der Leitfaden erfordert, dass bei Zitaten aus Sammelbändern sowohl das direkt zitierte Werk, als auch das Sammelwerk ins Literaturverzeichnis aufgenommen werden. Das Template bietet hierfür keine Hilfestellung. Man muss folglich beide Einträge manuell vornehmen.
-  
+
 
 
 Kontakt

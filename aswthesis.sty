@@ -475,12 +475,19 @@
 \AddToHook{enddocument}{\aswthesis@backmatter}
 \makeatother
 
-% -------- LoT/LoF/Listing-Einträge mit Prefixen ----------------
+% -------- LoT/LoF/Listing-Einträge mit Präfixen ----------------
 \makeatletter
 \ifaswthesis@showtitlesinlists
-  \renewcommand{\l@figure}[2]{\@dottedtocline{1}{1.5em}{2.3em}{Abb.\ #1}{#2}}
-  \renewcommand{\l@table}[2]{\@dottedtocline{1}{1.5em}{2.3em}{Tbl.\ #1}{#2}}
-  \renewcommand{\l@lstlisting}[2]{\@dottedtocline{1}{1.5em}{2.3em}{Lst.\ #1}{#2}}
+  % Präfix und Nummer teilen sich eine Spalte, damit Folgezeilen am Titel beginnen.
+  \newcommand*{\aswthesis@listentry}[3]{%
+    \@dottedtocline{1}{1.5em}{4.5em}{%
+      \let\aswthesis@numberline\numberline%
+      \renewcommand*{\numberline}[1]{\aswthesis@numberline{#1~##1}}%
+      #2}{#3}%
+  }
+  \renewcommand{\l@figure}[2]{\aswthesis@listentry{Abb.}{#1}{#2}}
+  \renewcommand{\l@table}[2]{\aswthesis@listentry{Tab.}{#1}{#2}}
+  \renewcommand{\l@lstlisting}[2]{\aswthesis@listentry{Lst.}{#1}{#2}}
 \fi
 \makeatother
 
